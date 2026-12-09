@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Popular Girl at School Isn’t a Girl at All — Companion Site</title>
+  <meta name="description" content="A playable school romcom on OOC.ai. The student council president needs a cover story. Apparently, you’re it.">
+  <meta name="theme-color" content="#251B2A">
+
+  <!--
+    LAUNCH TAGS — fill in from your real values, then uncomment. (README.md → "Before launch")
+    Use a public-safe landscape card for og:image (see ASSET_REQUEST.md → social-card.webp).
+  <link rel="canonical" href="SITE_URL_HERE">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Popular Girl at School Isn’t a Girl at All">
+  <meta property="og:description" content="The president needs a cover story. Apparently, you’re it. A school-council romcom on OOC.ai.">
+  <meta property="og:url" content="SITE_URL_HERE">
+  <meta property="og:image" content="SITE_URL_HERE/assets/img/social/social-card.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  -->
+  <!-- <link rel="icon" href="assets/img/social/favicon-512.png"> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero/poster.webp" type="image/webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shaft-style cold-open title cards. Decorative; skipped for reduced motion and after the first visit per tab. -->
+  <div class="coldopen" id="coldopen" aria-hidden="true" hidden>
+    <div class="coldopen__card coldopen__card--a"><span class="jp">生徒会</span><span>Student Council</span></div>
+    <div class="coldopen__card coldopen__card--b"><span class="jp">本日の議題</span><span>Today’s agenda:</span></div>
+    <div class="coldopen__card coldopen__card--c"><span class="big">YOU.</span></div>
+  </div>
+
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="Back to top">
+      <span class="brand__seal" aria-hidden="true">会</span>
+      <span class="brand__text">Popular Girl <em>Companion</em></span>
+    </a>
+    <button class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <span class="navtoggle__bars" aria-hidden="true"></span><span class="navtoggle__label">Menu</span>
+    </button>
+    <nav class="sitenav" id="siteNav" aria-label="Sections">
+      <ul>
+        <li><a href="#premise">Premise</a></li>
+        <li><a href="#cast">Cast</a></li>
+        <li><a href="#scenes">Scenes</a></li>
+        <li><a href="#desk">Request Desk</a></li>
+        <li><a class="sitenav__play" href="#play">Play</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Noticeboard ticker -->
+  <section class="ticker" aria-label="Council noticeboard">
+    <span class="ticker__label" aria-hidden="true">掲示板</span>
+    <div class="ticker__viewport"><ul class="ticker__track" id="tickerTrack"></ul></div>
+    <button class="ticker__pause" id="tickerPause" aria-pressed="false">Pause</button>
+  </section>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1. HERO -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="band band--1"></span><span class="band band--2"></span><span class="band band--3"></span>
+        <div class="paperfall" id="paperfall"></div>
+      </div>
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="kicker" id="heroKicker"></p>
+          <h1 class="hero__title" id="heroTitle"></h1>
+          <p class="hero__subhead" id="heroSubhead"></p>
+          <div class="hero__actions" id="heroActions"></div>
+          <p class="hero__desc" id="heroDesc"></p>
+          <a class="textlink" href="#cast">Meet the council <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero__poster">
+          <div class="tilt" id="posterTilt">
+            <figure class="art art--poster" id="heroPoster"></figure>
+            <span class="tilt__sheen" aria-hidden="true"></span>
+          </div>
+          <span class="seal seal--hero" aria-hidden="true">承認</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PREMISE -->
+    <div class="intertitle" aria-hidden="true"><span class="jp">議題一</span><span>Agenda item one</span></div>
+    <section class="section premise" id="premise" aria-labelledby="premiseTitle">
+      <div class="wrap">
+        <h2 class="section__title" id="premiseTitle"></h2>
+        <div class="premise__grid">
+          <ol class="beats" id="beats"></ol>
+          <figure class="art art--landscape premise__art reveal" id="premiseArt"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAST -->
+    <div class="intertitle intertitle--teal" aria-hidden="true"><span class="jp">出席者</span><span>Those present</span></div>
+    <section class="section cast" id="cast" aria-labelledby="castTitle">
+      <div class="wrap">
+        <h2 class="section__title" id="castTitle">The Council (and You)</h2>
+        <div class="leads" id="leads"></div>
+        <h3 class="subhead-rule">Around the Council</h3>
+        <div class="support" id="support"></div>
+      </div>
+    </section>
+
+    <!-- 4. SCENES -->
+    <div class="intertitle" aria-hidden="true"><span class="jp">議事録</span><span>From the minutes</span></div>
+    <section class="section scenes" id="scenes" aria-labelledby="scenesTitle">
+      <div class="wrap">
+        <h2 class="section__title" id="scenesTitle">Scenes from Council Business</h2>
+        <p class="section__lede">Strictly routine. Tap any scene to see it larger.</p>
+        <ul class="scenegrid" id="sceneGrid"></ul>
+      </div>
+    </section>
+
+    <!-- Request desk gag -->
+    <section class="section desk" id="desk" aria-labelledby="deskTitle">
+      <div class="wrap">
+        <div class="deskform">
+          <div class="deskform__head">
+            <span class="deskform__no" aria-hidden="true">Form No. 0-0-1</span>
+            <h2 class="section__title" id="deskTitle"></h2>
+            <p id="deskIntro"></p>
+          </div>
+          <form class="deskform__body" id="deskForm">
+            <fieldset>
+              <legend>Nature of request</legend>
+              <div class="deskform__options" id="deskOptions"></div>
+            </fieldset>
+            <button class="btn btn--ink" type="submit">Submit to the council</button>
+          </form>
+          <div class="deskform__result" id="deskResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLAY -->
+    <section class="play" id="play" aria-labelledby="playTitle">
+      <div class="play__bg" aria-hidden="true"><span class="band band--1"></span><span class="band band--2"></span></div>
+      <div class="wrap play__inner">
+        <p class="kicker">Keeping a low profile is optional</p>
+        <h2 class="play__title" id="playTitle">Report to the council room.</h2>
+        <div id="playActions"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p class="footer__title">The Popular Girl at School Isn’t a Girl at All</p>
+      <p class="footer__note">An interactive story on OOC.ai. All student characters are 18.</p>
+      <p class="footer__credit" id="footerCredit" hidden></p>
+      <ul class="footer__links" id="footerLinks"></ul>
+      <p class="footer__fine">Fan-friendly companion page. No tracking, no cookies.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox (native dialog: Escape closes, focus is contained) -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxTitle">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close"><span aria-hidden="true">×</span></button>
+    <figure class="lightbox__fig">
+      <div class="art art--landscape" id="lightboxArt"></div>
+      <figcaption><strong id="lightboxTitle"></strong> <span id="lightboxCaption"></span></figcaption>
+    </figure>
+    <div class="lightbox__nav">
+      <button class="btn btn--ghost" id="lightboxPrev">← Previous</button>
+      <button class="btn btn--ghost" id="lightboxNext">Next →</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">
+      <p><strong>The Popular Girl at School Isn’t a Girl at All</strong> — a student-council romcom on OOC.ai.
+      The president needs a cover story. Apparently, you’re it.</p>
+    </div>
+  </noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
